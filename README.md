@@ -27,6 +27,25 @@ node tools/build-projects.mjs --check   # fail if the page is out of date
 Run it after a stretch of work and commit the result. It needs the sibling
 repos checked out, so it runs locally rather than in the image build.
 
+## Map
+
+- `public/`: the whole site, copied into the image as-is. Top-level pages (`index`, `about`, `projects`, `writing`, `learn`, `contact`, `privacy`, `terms`, `refunds`), `writing/` (one HTML file per essay), `scripts/main.js` (nav and lizard button), `styles/main.css`, `images/`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.well-known/security.txt`.
+- `content/projects.js`: the hand-written half of the projects page.
+- `tools/build-projects.mjs`: rewrites the region between the `PROJECTS:START` and `PROJECTS:END` markers in `public/projects.html`.
+- `tools/stamp-assets.mjs`: writes the `?v=<hash>` stamp on every CSS and JS link (`npm run stamp`).
+- `tools/check-pages.mjs`: every page has exactly one lizard button and its audio element, and the same nav (`npm run check` runs this plus the stamp check).
+- `Dockerfile`, `nginx.conf`: nginx image, the derived `/api/build` stamp, cache rules (HTML never cached), redirects. `docker-compose.yml` builds it and passes no environment.
+- `test/serving.test.js`: the cache policy, stamps, build endpoint, redirects, nav and security.txt, run against the real files.
+- `backend/`, `schema.sql`, `public/scripts/money-tracker.js`, `public/styles/money-tracker.css`: not part of the site. The backend is described below; the two money-tracker files are linked from no page.
+
+## Adding things
+
+- **A page.** Copy an existing page in `public/` so the nav, lizard button, `<audio id="lizardSound">`, `scripts/main.js` and the AdSense ownership meta tag come along. Add it to the nav of every other page, to `NAV` in `tools/check-pages.mjs` if it is a top-level section, and to `public/sitemap.xml`. Run `npm run stamp`, then `npm run check` and `npm test`. `test/serving.test.js` proves the stamps, the ownership meta tag (exactly one per page, no ad script) and the nav; `check-pages.mjs` proves the lizard and nav.
+- **An essay.** Copy a file in `public/writing/`, add its card to `public/writing.html` and its URL to `public/sitemap.xml`, then the same stamp, check and test run.
+- **A project on the projects page.** Add an entry to `content/projects.js` (`name`, `repo` = the directory name in the workspace, `url` = public GitHub link or `null`, `blurb`, `detail`, `highlights`) and read the rules in that file's header comment (no subdomains, stack names or topology). Then run `node tools/build-projects.mjs`, which needs the sibling repos checked out, and commit the result; `--check` fails if the page is stale.
+- **A stylesheet or script change.** Run `npm run stamp` and commit the new `?v=` values; the "stamper reports every page current" test fails otherwise.
+- **Env vars.** None: the site is static and the compose file passes no environment.
+
 ## What does not go on this page
 
 No subdomains, no stack names, no ports, no service topology. The estate is
