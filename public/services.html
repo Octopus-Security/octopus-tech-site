@@ -8,7 +8,7 @@
         <title>
             Octopus Technology - Services
         </title>
-        <link rel="stylesheet" href="styles/main.css?v=f5282c21">
+        <link rel="stylesheet" href="styles/main.css?v=ff5fda74">
         <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     </head>
 
@@ -126,7 +126,60 @@
 
             <section class="contact-section" id="book">
                 <h2>Book</h2>
-                <p>Email <a href="mailto:support@octopustechnology.net"><code>support@octopustechnology.net</code></a> with the device, what is wrong, and when it started. Please never send a password by email.</p>
+                <p>Tell me what is wrong and I will reply within one business day with a time and a price. Please never send a password.</p>
+                <p class="book-sent" id="book-sent" role="status" hidden>Thank you, your request is in. I will reply within one business day. Nothing has been charged.</p>
+                <form class="book-form" id="book-form" method="post" action="https://it.octopustechnology.net/api/public/request">
+                    <label for="bk-name">Your name</label>
+                    <input id="bk-name" name="name" maxlength="120" required autocomplete="name">
+                    <div class="book-row">
+                        <div><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" maxlength="200" autocomplete="email"></div>
+                        <div><label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" maxlength="25" autocomplete="tel"></div>
+                    </div>
+                    <p class="book-hint">An email or a phone number, so I can reply.</p>
+                    <div class="book-row">
+                        <div><label for="bk-town">Town</label><input id="bk-town" name="town" maxlength="80" autocomplete="address-level2" placeholder="e.g. Manchester"></div>
+                        <div><label for="bk-contact">Best way to reply</label>
+                        <select id="bk-contact" name="contactBy"><option value="email">Email</option><option value="text">Text message</option><option value="phone">Phone call</option></select></div>
+                    </div>
+                    <label for="bk-service">Service</label>
+                        <select id="bk-service" name="service" data-price-options>
+                            <option value="">Not sure</option>
+                            <optgroup label="Security checkup">
+                                <option value="checkup-quick">Quick Check</option>
+                                <option value="checkup-standard">Standard Checkup</option>
+                                <option value="checkup-watch">Quarterly Watch</option>
+                                <option value="checkup-large">Larger office checkup</option>
+                            </optgroup>
+                            <optgroup label="Software">
+                                <option value="virus-removal">Virus and malware removal</option>
+                                <option value="tune-up">Slow computer tune-up</option>
+                                <option value="os-reinstall">Windows or macOS reinstall</option>
+                                <option value="new-computer-setup">New computer set-up</option>
+                                <option value="data-recovery">Data recovery</option>
+                            </optgroup>
+                            <optgroup label="Hardware">
+                                <option value="ssd-upgrade">SSD upgrade</option>
+                                <option value="ram-upgrade">Memory upgrade</option>
+                                <option value="laptop-screen">Laptop screen</option>
+                                <option value="laptop-battery">Laptop battery</option>
+                                <option value="laptop-keyboard">Laptop keyboard</option>
+                                <option value="pc-build">Custom PC build</option>
+                            </optgroup>
+                            <optgroup label="Set-up and other">
+                                <option value="phone-setup">Phone or tablet set-up</option>
+                                <option value="device-setup">Printer, Wi-Fi or smart-home device</option>
+                                <option value="secure-wipe">Secure wipe and recycling</option>
+                                <option value="hour-onsite">Hourly help, on site</option>
+                                <option value="hour-remote">Hourly help, remote</option>
+                            </optgroup>
+                        </select>
+                    <label for="bk-message">What is wrong, and when did it start?</label>
+                    <textarea id="bk-message" name="message" rows="5" maxlength="2000" required placeholder="e.g. Dell laptop, pop-ups since Tuesday, very slow to start."></textarea>
+                    <div class="book-hp" aria-hidden="true"><label for="bk-website">Leave this empty</label><input id="bk-website" name="website" tabindex="-1" autocomplete="off"></div>
+                    <button type="submit" class="book-submit">Send request</button>
+                    <p class="book-error" id="book-error" role="alert" hidden></p>
+                </form>
+                <p>Or email <a href="mailto:support@octopustechnology.net"><code>support@octopustechnology.net</code></a> with the device, what is wrong, and when it started.</p>
                 <p>Prices are before Connecticut sales tax where it applies.</p>
             </section>
         </div>
@@ -152,7 +205,8 @@
         <audio id="lizardSound" src="resources/lizard-button.mp3" preload="auto"></audio>
         <audio id="ratSound" src="resources/lizard-button.mp3" preload="auto"></audio>
 
-        <script src="scripts/prices.js?v=84f9e2d4" defer></script>
+        <script src="scripts/prices.js?v=e807f155" defer></script>
+        <script src="scripts/book.js?v=86e96602" defer></script>
         <script src="scripts/main.js?v=48199bdd"></script>
 
         
