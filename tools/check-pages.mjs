@@ -32,7 +32,7 @@ function htmlFiles(dir) {
   });
 }
 
-const NAV = ['index.html', 'projects.html', 'writing.html', 'contact.html', 'about.html', 'learn.html'];
+const NAV = ['index.html', 'projects.html', 'writing.html', 'services.html', 'contact.html', 'about.html', 'learn.html'];
 // The Apps link is the auth hub, not a page here: apps.html was retired and
 // apps.octopustechnology.net now redirects there (see nginx.conf).
 const HUB_URL = 'https://auth.octopustechnology.net/';
