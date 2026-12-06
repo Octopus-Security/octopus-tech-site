@@ -29,7 +29,7 @@ const ROOT   = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
 const CHECK  = process.argv.includes('--check');
 
-const ASSETS = ['styles/main.css', 'scripts/main.js'];
+const ASSETS = ['styles/main.css', 'scripts/main.js', 'scripts/prices.js'];
 
 const hashOf = rel =>
   createHash('sha256').update(readFileSync(join(PUBLIC, rel))).digest('hex').slice(0, 8);
