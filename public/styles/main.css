@@ -650,20 +650,21 @@ ul { list-style-type: none; padding-left: 0; }
 }
 
 /* ── Booking form (services.html #book, scripts/book.js) ─── */
-.book-form { display: flex; flex-direction: column; gap: 6px; max-width: 34rem; margin: 18px 0; }
-.book-form label { font-size: 0.9rem; color: #a8a8a8; margin-top: 8px; }
+.book-form { display: flex; flex-direction: column; gap: 8px; max-width: 34rem; margin: 22px 0; }
+.book-form label { font-size: 0.9rem; color: #a8a8a8; margin-top: 14px; }
+.book-form > label:first-child { margin-top: 0; }
 .book-form input, .book-form select, .book-form textarea {
     font: inherit; color: #d4d4d4; background: #141414; border: 1px solid #2a2a2a;
-    border-radius: 6px; padding: 10px 12px; width: 100%;
+    border-radius: 6px; padding: 11px 12px; width: 100%; font-size: 1rem; line-height: 1.4;
 }
 .book-form input:focus, .book-form select:focus, .book-form textarea:focus { outline: 2px solid #2ecc71; outline-offset: 1px; }
-.book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.book-row > div { display: flex; flex-direction: column; gap: 6px; }
+.book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.book-row > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .book-form[hidden], .book-sent[hidden], .book-error[hidden] { display: none; }
-.book-hint { font-size: 0.85rem; color: #8a8a8a; margin: 0; }
+.book-hint { font-size: 0.85rem; color: #8a8a8a; margin: 2px 0 0; }
 .book-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .book-submit {
-    margin-top: 14px; align-self: flex-start; font: inherit; font-weight: 600; cursor: pointer;
+    margin-top: 22px; align-self: flex-start; font: inherit; font-weight: 600; cursor: pointer;
     background: #2ecc71; color: #0d0d0d; border: 0; border-radius: 6px; padding: 11px 22px;
 }
 .book-submit:disabled { opacity: 0.6; cursor: wait; }
