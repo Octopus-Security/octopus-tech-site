@@ -394,6 +394,9 @@ ul { list-style-type: none; padding-left: 0; }
 .page-intro { margin-bottom: 28px; }
 .page-intro h1 { margin-bottom: 8px; }
 .page-intro p  { max-width: 62ch; }
+.home-repair { border: 1px solid #2a5c3a; background: #12261a; border-radius: 8px; padding: 14px 18px; margin: 16px 0 20px; max-width: 62ch; }
+.home-repair p { margin: 6px 0; }
+.home-repair__btn { display: inline-block; background: #2ecc71; color: #0d0d0d !important; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 8px 16px; margin: 4px 6px 4px 0; }
 
 .project-cards { align-items: stretch; }
 
