@@ -29,7 +29,7 @@ repos checked out, so it runs locally rather than in the image build.
 
 ## Map
 
-- `public/`: the whole site, copied into the image as-is. Top-level pages (`index`, `about`, `projects`, `writing`, `learn`, `contact`, `privacy`, `terms`, `refunds`), `writing/` (one HTML file per essay), `scripts/main.js` (nav and lizard button), `styles/main.css`, `images/`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.well-known/security.txt`.
+- `public/`: the whole site, copied into the image as-is. Top-level pages (`index`, `about`, `projects`, `writing`, `learn`, `contact`, `privacy`, `terms`, `refunds`), `writing/` (one HTML file per essay), `scripts/main.js` (nav and lizard button), `scripts/prices.js` and `scripts/book.js` (services prices and booking form, from the IT desk), `scripts/guides.js` (services.html#guides: the IT desk's public repair guides from `it.octopustechnology.net/api/public/guides`; the section keeps a plain link when the feed is down), `styles/main.css`, `images/`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.well-known/security.txt`.
 - `content/projects.js`: the hand-written half of the projects page.
 - `tools/build-projects.mjs`: rewrites the region between the `PROJECTS:START` and `PROJECTS:END` markers in `public/projects.html`.
 - `tools/stamp-assets.mjs`: writes the `?v=<hash>` stamp on every CSS and JS link (`npm run stamp`).
