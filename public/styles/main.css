@@ -679,3 +679,66 @@ ul { list-style-type: none; padding-left: 0; }
 .book-error { color: #ff8a80; margin: 6px 0 0; }
 .book-sent { border: 1px solid #2a5c3a; background: #12261a; border-radius: 8px; padding: 14px 16px; color: #d4d4d4; }
 @media (max-width: 560px) { .book-row { grid-template-columns: 1fr; } }
+
+/* ── Desktop layout (2026-12-19) ─────────────────────────────
+   Text is capped at ~68 characters a line, but the card around it used to be
+   80% of ANY window, so a wide screen showed a thin left-hand column in a
+   mostly empty box, under a phone-style Menu button. The card now stops
+   growing, and from 1000px the menu is laid out as plain links.
+   The links are the same markup: below 1000px it is still the Menu button. */
+.content-container { max-width: 1080px; }
+.content-container .centered p { margin-left: auto; margin-right: auto; }
+.content-container #otlogo { max-width: 220px; }
+.github-logo { filter: invert(1); }
+
+.home-grid { display: grid; gap: 16px; margin: 24px 0 32px; }
+.home-grid > section {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 20px 22px;
+    min-width: 0;
+}
+.home-grid h2 { font-size: 1.2rem; }
+.home-posts { margin: 0; display: grid; gap: 4px 28px; }
+.home-posts a { display: block; padding: 8px 0; line-height: 1.45; }
+
+@media (min-width: 701px) {
+    .content-container { padding: 32px 36px; }
+    .content-container, .page-intro, .home-repair { margin-top: 24px; }
+    .page-intro { margin-top: 0; }
+    .page-intro p, .home-repair { max-width: none; }
+}
+@media (min-width: 900px) {
+    .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-grid__wide { grid-column: 1 / -1; }
+    .home-grid p { max-width: none; }
+    .home-posts { grid-template-columns: 1fr 1fr; }
+    .home-posts li { max-width: none; }
+}
+@media (min-width: 1000px) {
+    .topBar { max-width: 1080px; margin: 16px auto; padding: 8px 14px; }
+    .dropbtn, .dropdown-content > div { display: none; }
+    .dropdown-content, .dropdown:hover .dropdown-content, .dropdown.open .dropdown-content {
+        display: flex;
+        position: static;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    .dropdown-content a { padding: 10px 13px; border-radius: 8px; }
+    .lizardButton, .ratButton { padding: 8px 14px; }
+}
+
+/* Pages that are only text get a card as wide as the text, not a half-empty one. */
+@media (min-width: 701px) {
+    .content-container:not(:has(.home-grid, .plans, .learn-grid, .project-cards)) { max-width: 780px; }
+    .content-container:has(.plans, .learn-grid) p { max-width: none; }
+    .content-container:has(.plans, .learn-grid) .learn-hero .lede { max-width: 60ch; }
+}
+/* Phone: the three top-bar buttons are the same height. */
+@media (max-width: 768px) {
+    .topBar { align-items: center; }
+    .lizardButton, .ratButton { aspect-ratio: auto; height: 44px; }
+}
