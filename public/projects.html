@@ -8,7 +8,7 @@
         <title>
             Octopus Technology
         </title>
-        <link rel="stylesheet" href="styles/main.css?v=2ca1c521">
+        <link rel="stylesheet" href="styles/main.css?v=61417374">
 	<link rel="icon" type="image/x-icon" href="images/favicon.ico">
     </head>
 
@@ -19,27 +19,34 @@
                 <button class="dropbtn">Menu</button>
                 <div class="dropdown-content">
                     <a href="index.html">Home</a>
-                    <a href="projects.html">Projects</a>
-                    <a href="writing.html">Writing</a>
                     <a href="services.html">Services</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="about.html">About</a>
-                    <a href="https://auth.octopustechnology.net/">Apps</a>
                     <a href="learn.html">Learn</a>
                     <a href="https://blog.octopustechnology.net/">Blog</a>
-                    <div>
-                        <iframe src="https://www.monero.how/widget" style="width:210px;
-                            height:130px" allowTransparency="true" border="0" hideFocus="true" marginwidth="0"
-                            marginheight="0" hspace="0" vspace="0" frameBorder="no">
-                        </iframe>
-                    </div>
+                    <a href="projects.html">Projects</a>
+                    <a href="writing.html">Writing</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://auth.octopustechnology.net/">Apps</a>
+                    <details class="ticker" data-ticker>
+                        <summary>Prices: <span data-ticker-name>XMR</span></summary>
+                        <div class="ticker__panel">
+                            <div class="ticker__view" data-ticker-view></div>
+                            <form>
+                                <label for="ticker-symbol">Stock or coin symbol</label>
+                                <div class="ticker__row">
+                                    <input id="ticker-symbol" name="symbol" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BTC or AAPL">
+                                    <select name="kind" aria-label="Type"><option value="crypto">Crypto</option><option value="stock">Stock</option></select>
+                                    <button type="submit">Show</button>
+                                </div>
+                                <p>Remembered on this device. Charts by <a href="https://www.tradingview.com/" rel="noopener nofollow">TradingView</a>; may be delayed.</p>
+                            </form>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div class="nav-buttons-container">
-                <div class="extra-buttons">
-                    <button class="lizardButton">🦎</button>
-                    <button class="ratButton">🐀</button>
-                </div>
+            <div class="top-cta">
+                <a class="top-call" href="tel:+14132860057"><span class="top-call__long">(413) 286-0057</span><span class="top-call__short">Call</span></a>
+                <a class="top-book" href="services.html#book">Book a repair</a>
             </div>
         </div>
 
@@ -263,10 +270,15 @@
                 <a href="https://blog.octopustechnology.net/">Blog</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <div class="extra-buttons">
+                <button class="lizardButton" aria-label="Lizards">🦎</button>
+                <button class="ratButton" aria-label="Rats">🐀</button>
+            </div>
         </footer>
         <audio id="lizardSound" src="resources/lizard-button.mp3" preload="auto"></audio>
         <audio id="ratSound" src="resources/lizard-button.mp3" preload="auto"></audio>
 
+        <script src="scripts/ticker.js?v=ff0ea37a" defer></script>
         <script src="scripts/main.js?v=48199bdd"></script>
         
     </body>

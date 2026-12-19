@@ -33,7 +33,8 @@ repos checked out, so it runs locally rather than in the image build.
 - `content/projects.js`: the hand-written half of the projects page.
 - `tools/build-projects.mjs`: rewrites the region between the `PROJECTS:START` and `PROJECTS:END` markers in `public/projects.html`.
 - `tools/stamp-assets.mjs`: writes the `?v=<hash>` stamp on every CSS and JS link (`npm run stamp`).
-- `tools/check-pages.mjs`: every page has exactly one lizard button and its audio element, and the same nav (`npm run check` runs this plus the stamp check).
+- `public/scripts/ticker.js`: the Prices item in the menu: one stock or coin, remembered in the browser, drawn by TradingView's embed and loaded only when opened.
+- `tools/check-pages.mjs`: every page has exactly one lizard button (in the footer) and its audio element, and the same nav (`npm run check` runs this plus the stamp check).
 - `Dockerfile`, `nginx.conf`: nginx image, the derived `/api/build` stamp, cache rules (HTML never cached), redirects. `docker-compose.yml` builds it and passes no environment.
 - `test/serving.test.js`: the cache policy, stamps, build endpoint, redirects, nav and security.txt, run against the real files.
 - `backend/`, `schema.sql`, `public/scripts/money-tracker.js`, `public/styles/money-tracker.css`: not part of the site. The backend is described below; the two money-tracker files are linked from no page.

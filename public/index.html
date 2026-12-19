@@ -5,10 +5,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="google-adsense-account" content="ca-pub-7453602091883780">
-        <title>
-            Octopus Technology
-        </title>
-        <link rel="stylesheet" href="styles/main.css?v=2ca1c521">
+        <title>Computer repair and IT support in central Connecticut | Octopus Technology</title>
+        <meta name="description" content="Computer repair, IT support and small business security checkups in South Windsor, Cromwell and central Connecticut. Flat upfront prices and a free basic check at drop-off.">
+        <link rel="stylesheet" href="styles/main.css?v=61417374">
         <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
     </head>
@@ -20,65 +19,94 @@
                 <button class="dropbtn">Menu</button>
                 <div class="dropdown-content">
                     <a href="index.html">Home</a>
-                    <a href="projects.html">Projects</a>
-                    <a href="writing.html">Writing</a>
                     <a href="services.html">Services</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="about.html">About</a>
-                    <a href="https://auth.octopustechnology.net/">Apps</a>
                     <a href="learn.html">Learn</a>
                     <a href="https://blog.octopustechnology.net/">Blog</a>
-                    <div>
-                        <iframe src="https://www.monero.how/widget" style="width:210px;
-                            height:130px" allowTransparency="true" border="0" hideFocus="true" marginwidth="0"
-                            marginheight="0" hspace="0" vspace="0" frameBorder="no">
-                        </iframe>
-                    </div>
+                    <a href="projects.html">Projects</a>
+                    <a href="writing.html">Writing</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://auth.octopustechnology.net/">Apps</a>
+                    <details class="ticker" data-ticker>
+                        <summary>Prices: <span data-ticker-name>XMR</span></summary>
+                        <div class="ticker__panel">
+                            <div class="ticker__view" data-ticker-view></div>
+                            <form>
+                                <label for="ticker-symbol">Stock or coin symbol</label>
+                                <div class="ticker__row">
+                                    <input id="ticker-symbol" name="symbol" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BTC or AAPL">
+                                    <select name="kind" aria-label="Type"><option value="crypto">Crypto</option><option value="stock">Stock</option></select>
+                                    <button type="submit">Show</button>
+                                </div>
+                                <p>Remembered on this device. Charts by <a href="https://www.tradingview.com/" rel="noopener nofollow">TradingView</a>; may be delayed.</p>
+                            </form>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div class="nav-buttons-container">
-                <div class="extra-buttons">
-                    <button class="lizardButton">🦎</button>
-                    <button class="ratButton">🐀</button>
-                </div>
+            <div class="top-cta">
+                <a class="top-call" href="tel:+14132860057"><span class="top-call__long">(413) 286-0057</span><span class="top-call__short">Call</span></a>
+                <a class="top-book" href="services.html#book">Book a repair</a>
             </div>
         </div>
 
         <div class="content-container">
-            <div class="page-intro">
-                <h1>Welcome to Octopus Technology</h1>
-                <div class="home-repair">
-                    <p><strong>Need a computer fixed?</strong> Computer repair, IT support and small business security checkups in South Windsor, Cromwell and central Connecticut. Flat upfront prices and a free basic check.</p>
-                    <p><a class="home-repair__btn" href="services.html">Prices and booking</a> or call or text <a href="tel:+14132860057">(413) 286-0057</a></p>
-                </div>
-                <p>Octopus Technology is a small group building and running its own software. Close to thirty services live on hardware we administer ourselves, all behind a single sign-in we wrote. It started as a Discord bot and grew from there.</p>
-                <p>Most of it exists because we wanted the thing and would rather build it than rent it: a music workstation that runs in a browser, grocery pricing that compares retailers, and an assistant with real tools instead of a chat box. This site is where we write about how it works, and about what went wrong along the way.</p>
+            <div class="home-hero">
+                <h1>Computer trouble? Get it fixed.</h1>
+                <p class="home-hero__lede">Computer repair, IT support and small business security checkups in South Windsor, Cromwell and central Connecticut. Flat prices up front. The basic check at drop-off is free.</p>
+                <p class="home-hero__actions">
+                    <a class="home-repair__btn" href="services.html#book">Book a repair</a>
+                    <a class="buy-btn" href="sms:+14132860057">Text (413) 286-0057</a>
+                </p>
             </div>
+
+            <section class="home-block">
+                <div class="home-block__head"><h2>Common jobs</h2><a href="services.html#repair">All prices</a></div>
+                <div class="home-prices">
+                    <a href="services.html#repair"><span>Virus and malware removal</span><strong data-price="virus-removal">$119</strong></a>
+                    <a href="services.html#repair"><span>Slow computer tune-up</span><strong data-price="tune-up">$89</strong></a>
+                    <a href="services.html#repair"><span>SSD upgrade, data moved over</span><strong data-price="ssd-upgrade">$149</strong></a>
+                    <a href="services.html#repair"><span>Laptop screen, labor</span><strong data-price="laptop-screen">$149</strong></a>
+                    <a href="services.html#repair"><span>Laptop battery, labor</span><strong data-price="laptop-battery">$59</strong></a>
+                    <a href="services.html#repair"><span>New computer set-up</span><strong data-price="new-computer-setup">$129</strong></a>
+                </div>
+                <p class="home-note">Parts are extra and quoted before ordering. Every repair has a 30-day labor warranty. Students and seniors get <span data-price="discount-students-seniors">10%</span> off labor.</p>
+            </section>
+
+            <section class="home-block">
+                <div class="home-block__head"><h2>For small businesses</h2><a href="services.html#security-checkup">What is included</a></div>
+                <p>A fixed-price security checkup of your accounts, devices, backups, Wi-Fi and email, with a written report in plain words.</p>
+                <div class="plans">
+                    <a class="plan" href="services.html#security-checkup"><h3>Quick Check</h3><p class="price"><span data-price="checkup-quick">$199</span></p><p>1 to 5 people</p></a>
+                    <a class="plan best" href="services.html#security-checkup"><h3>Standard Checkup</h3><p class="price"><span data-price="checkup-standard">$449</span></p><p>Up to 15 people</p></a>
+                    <a class="plan" href="services.html#security-checkup"><h3>Quarterly Watch</h3><p class="price"><span data-price="checkup-watch">$99</span> <small>/ month</small></p><p>A remote re-check each quarter</p></a>
+                </div>
+            </section>
+
+            <section class="home-block">
+                <div class="home-block__head"><h2>From the blog</h2><a href="https://blog.octopustechnology.net/">Every post</a></div>
+                <ul class="home-posts">
+                    <li><a href="https://blog.octopustechnology.net/posts/fixing-my-oneplus-12-back-glass-charging-port-battery/">Fixing my OnePlus 12 myself: back glass, charging port and battery</a></li>
+                    <li><a href="https://blog.octopustechnology.net/posts/best-mini-pc-for-a-home-llm-server/">The best mini-PC for a home LLM server</a></li>
+                    <li><a href="https://blog.octopustechnology.net/posts/raspberry-pi-homelab-starter-kit/">Raspberry Pi homelab starter kit</a></li>
+                    <li><a href="https://blog.octopustechnology.net/posts/why-half-your-usb-cables-are-charge-only/">Why half your USB cables are charge-only</a></li>
+                    <li><a href="https://blog.octopustechnology.net/posts/i-built-a-9-in-1-usb-cable-tester-kit/">I built a 9-in-1 USB cable tester from a kit</a></li>
+                    <li><a href="https://blog.octopustechnology.net/posts/expose-a-homelab-service-without-opening-a-port/">Reach a homelab service from anywhere without opening a port</a></li>
+                </ul>
+            </section>
 
             <div class="home-grid">
                 <section>
-                    <h2>Projects</h2>
-                    <p>The <a href="projects.html">projects page</a> describes what each service does and the hard part of building it. Its facts are generated from the repositories, so it does not quietly go stale.</p>
+                    <h2>Learn</h2>
+                    <p><a href="learn.html">Octopus Education</a> is self-paced study material in development: programming, networking and security, with a School app for other subjects launching soon.</p>
                 </section>
                 <section>
-                    <h2>Writing</h2>
-                    <p>The <a href="writing.html">writing page</a> holds our post-mortems: a startup check meant to prevent an outage that caused one, and being locked out of our own sign-in service after five mistyped passwords. Each one covers what we assumed, what failed, and what we changed.</p>
+                    <h2>What we build</h2>
+                    <p>Close to thirty services run on hardware we administer ourselves. The <a href="projects.html">projects page</a> says what each one does and the hard part of building it.</p>
                 </section>
                 <section>
-                    <h2>Octopus Education</h2>
-                    <p><a href="learn.html">Octopus Education</a> is self-paced study material in development: tech tracks in the Code app, and a School app for non-tech courses that is launching soon. Paid access is not open yet. The lessons and exercise banks do not depend on an AI model.</p>
-                </section>
-                <section class="home-grid__wide">
-                    <h2>From the blog</h2>
-                    <p>The <a href="https://blog.octopustechnology.net/">blog</a> is where the practical, how-to side lives: homelab and self-hosting, home training, and cooking. A few good places to start:</p>
-                    <ul class="home-posts">
-                        <li><a href="https://blog.octopustechnology.net/posts/self-hosting-behind-cloudflare-caching-gotchas/">Self-hosting behind Cloudflare: the caching gotchas nobody warns you about</a></li>
-                        <li><a href="https://blog.octopustechnology.net/posts/pin-your-docker-image-tags/">Pin your Docker image tags: <code>latest</code> is not a version</a></li>
-                        <li><a href="https://blog.octopustechnology.net/posts/git-push-to-deploy-for-your-homelab/">Git-push-to-deploy for your homelab: stop SSHing in to change things</a></li>
-                        <li><a href="https://blog.octopustechnology.net/posts/expose-a-homelab-service-without-opening-a-port/">How to reach a homelab service from anywhere without opening a single port</a></li>
-                        <li><a href="https://blog.octopustechnology.net/posts/i-built-a-9-in-1-usb-cable-tester-kit/">I built a 9-in-1 USB cable tester from a kit</a></li>
-                        <li><a href="https://blog.octopustechnology.net/posts/training-on-a-rotating-shift-schedule/">Training on a rotating shift schedule: build the week around sleep</a></li>
-                    </ul>
+                    <h2>What went wrong</h2>
+                    <p>The <a href="writing.html">writing page</a> holds our post-mortems: what we assumed, what failed, and what we changed.</p>
                 </section>
             </div>
 
@@ -97,9 +125,15 @@
                 <a href="https://blog.octopustechnology.net/">Blog</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <div class="extra-buttons">
+                <button class="lizardButton" aria-label="Lizards">🦎</button>
+                <button class="ratButton" aria-label="Rats">🐀</button>
+            </div>
         </footer>
         <audio id="lizardSound" src="resources/lizard-button.mp3" preload="auto"></audio>
 
+        <script src="scripts/prices.js?v=e807f155" defer></script>
+        <script src="scripts/ticker.js?v=ff0ea37a" defer></script>
         <script src="scripts/main.js?v=48199bdd"></script>
 
     </body>
