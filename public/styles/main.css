@@ -679,3 +679,134 @@ ul { list-style-type: none; padding-left: 0; }
 .book-error { color: #ff8a80; margin: 6px 0 0; }
 .book-sent { border: 1px solid #2a5c3a; background: #12261a; border-radius: 8px; padding: 14px 16px; color: #d4d4d4; }
 @media (max-width: 560px) { .book-row { grid-template-columns: 1fr; } }
+
+/* ── Desktop layout (2026-12-19) ─────────────────────────────
+   Text is capped at ~68 characters a line, but the card around it used to be
+   80% of ANY window, so a wide screen showed a thin left-hand column in a
+   mostly empty box, under a phone-style Menu button. The card now stops
+   growing, and from 1140px the menu is laid out as plain links.
+   The links are the same markup: below 1140px it is still the Menu button. */
+.content-container { max-width: 1080px; }
+.content-container .centered p { margin-left: auto; margin-right: auto; }
+.content-container #otlogo { max-width: 220px; }
+.github-logo { filter: invert(1); }
+
+.home-grid { display: grid; gap: 16px; margin: 24px 0 32px; }
+.home-grid > section {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 20px 22px;
+    min-width: 0;
+}
+.home-grid h2 { font-size: 1.2rem; }
+.home-posts { margin: 0; display: grid; gap: 4px 28px; }
+.home-posts a { display: block; padding: 8px 0; line-height: 1.45; }
+
+@media (min-width: 701px) {
+    .content-container { padding: 32px 36px; }
+    .content-container, .page-intro, .home-repair { margin-top: 24px; }
+    .page-intro { margin-top: 0; }
+    .page-intro p, .home-repair { max-width: none; }
+}
+@media (min-width: 900px) {
+    .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-grid__wide { grid-column: 1 / -1; }
+    .home-grid p { max-width: none; }
+    .home-posts { grid-template-columns: 1fr 1fr; }
+    .home-posts li { max-width: none; }
+}
+@media (min-width: 1140px) {
+    .topBar { max-width: 1080px; margin: 16px auto; padding: 8px 14px; }
+    .dropbtn { display: none; }
+    .dropdown-content, .dropdown:hover .dropdown-content, .dropdown.open .dropdown-content {
+        display: flex;
+        position: static;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    .dropdown-content > a, .ticker > summary { padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
+}
+
+/* Pages that are only text get a card as wide as the text, not a half-empty one. */
+@media (min-width: 701px) {
+    .content-container:not(:has(.home-grid, .plans, .learn-grid, .project-cards)) { max-width: 780px; }
+    .content-container:has(.plans, .learn-grid) p { max-width: none; }
+    .content-container:has(.plans, .learn-grid) .learn-hero .lede { max-width: 60ch; }
+}
+/* ── Top bar: call and book (the lizard and the rat moved to the footer) ── */
+.top-cta { display: flex; gap: 8px; align-items: center; }
+.top-cta a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; white-space: nowrap;
+}
+.top-call { border: 1px solid #2a2a2a; background: #161616; }
+.top-call__short { display: none; }
+.top-book, .top-book:visited { background: #2ecc71; color: #0d0d0d; }
+.top-book:hover { background: #5df59a; color: #0d0d0d; }
+.site-footer .extra-buttons { justify-content: center; width: auto; margin-top: 18px; gap: 10px; }
+.site-footer .lizardButton, .site-footer .ratButton {
+    flex: none; width: 48px; height: 44px; padding: 0; margin: 0; aspect-ratio: auto; font-size: 20px;
+}
+
+/* ── Price card in the menu (scripts/ticker.js) ── */
+.ticker { text-align: left; }
+.ticker > summary { cursor: pointer; padding: 11px 18px; color: #c8c8c8; font-size: 0.95rem; list-style-position: inside; }
+.ticker > summary:hover { color: #2ecc71; background: #1e1e1e; }
+.ticker__panel { padding: 12px 14px 14px; }
+.ticker__view { height: 180px; background: #131722; border-radius: 8px; overflow: hidden; }
+.ticker__view iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ticker label { display: block; font-size: 0.85rem; color: #a8a8a8; margin: 10px 0 6px; }
+.ticker__row { display: flex; gap: 6px; }
+.ticker input, .ticker select, .ticker button {
+    font: inherit; font-size: 1rem; min-height: 44px; color: #d4d4d4; background: #0f0f0f;
+    border: 1px solid #2a2a2a; border-radius: 6px; padding: 0 10px; min-width: 0;
+}
+.ticker input { flex: 1; width: 100%; }
+.ticker button { color: #2ecc71; border-color: #2ecc71; font-weight: 600; cursor: pointer; }
+.ticker p { font-size: 0.8rem; color: #8a8a8a; margin: 8px 0 0; line-height: 1.5; }
+.ticker p a, .ticker p a:visited { display: inline; min-height: 0; padding: 0; font-size: inherit; color: #2ecc71; }
+.dropdown-content:has(.ticker[open]) { width: 330px; max-width: calc(100vw - 32px); max-height: 80vh; overflow-y: auto; }
+@media (min-width: 1140px) {
+    .dropdown-content:has(.ticker[open]) { width: auto; max-width: none; max-height: none; overflow: visible; }
+    .ticker { position: relative; }
+    .ticker__panel {
+        position: absolute; right: 0; top: calc(100% + 10px); width: 340px; z-index: 100;
+        background: #141414; border: 1px solid #222; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    }
+}
+
+/* ── Home page: what earns first, everything else after ── */
+.home-hero { border: 1px solid #2a5c3a; background: linear-gradient(135deg, #12261a, #101512 70%); border-radius: 14px; padding: 32px 34px; }
+.home-hero h1 { margin: 0 0 10px; }
+.home-hero__lede { font-size: 1.08rem; color: #c8c8c8; }
+.home-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; max-width: none !important; }
+.home-hero__actions a { margin: 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 8px; }
+.home-block { margin-top: 36px; }
+.home-block__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.home-block__head h2 { margin: 0; }
+.home-block__head + p { margin-top: 10px; }
+.home-block__head a { white-space: nowrap; padding: 10px 0; }
+.home-prices { display: grid; gap: 10px; margin: 12px 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.home-prices a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px;
+    padding: 10px 16px; background: #141414; border: 1px solid #222; border-radius: 10px; color: #c8c8c8;
+}
+.home-prices a:hover, a.plan:hover { border-color: #2ecc71; }
+.home-prices strong { color: #2ecc71; font-size: 1.1rem; white-space: nowrap; }
+.home-note { font-size: 0.9rem; max-width: none !important; }
+a.plan { color: #aaa; display: block; }
+a.plan h3 { margin-top: 0; color: #e8e8e8; }
+.home-block .plans { margin: 14px 0 0; }
+
+@media (max-width: 700px) {
+    .home-hero { padding: 22px 18px; }
+    .home-hero__actions a { width: 100%; }
+    .dropdown { flex: none; }
+    .top-cta { flex: 1; justify-content: flex-end; }
+    .top-call__long { display: none; }
+    .top-call__short { display: inline; }
+    .dropbtn { min-width: 0; }
+}
