@@ -727,6 +727,7 @@ ul { list-style-type: none; padding-left: 0; }
         box-shadow: none;
         overflow: visible;
     }
+    /* layout-ok: nowrap. Short nav labels (Home, Services, Prices) in the desktop bar. This block is min-width 1140px, so a phone still gets the stacked menu. */
     .dropdown-content > a, .ticker > summary { padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
 }
 
@@ -740,6 +741,7 @@ ul { list-style-type: none; padding-left: 0; }
 .top-cta { display: flex; gap: 8px; align-items: center; }
 .top-cta a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    /* layout-ok: nowrap. Short button labels (Call, Book a repair). At 320px the row ends inside the screen. */
     padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; white-space: nowrap;
 }
 .top-call { border: 1px solid #2a2a2a; background: #161616; }
@@ -768,11 +770,13 @@ ul { list-style-type: none; padding-left: 0; }
 .ticker button { color: #2ecc71; border-color: #2ecc71; font-weight: 600; cursor: pointer; }
 .ticker p { font-size: 0.8rem; color: #8a8a8a; margin: 8px 0 0; line-height: 1.5; }
 .ticker p a, .ticker p a:visited { display: inline; min-height: 0; padding: 0; font-size: inherit; color: #2ecc71; }
+/* layout-ok: fixed-width. 330px is the chart's preferred width. max-width already caps it to the viewport, and the open menu stays inside 320px. min(330px, 100%) would size this absolute menu to the Menu button. */
 .dropdown-content:has(.ticker[open]) { width: 330px; max-width: calc(100vw - 32px); max-height: 80vh; overflow-y: auto; }
 @media (min-width: 1140px) {
     .dropdown-content:has(.ticker[open]) { width: auto; max-width: none; max-height: none; overflow: visible; }
     .ticker { position: relative; }
     .ticker__panel {
+        /* layout-ok: fixed-width. Desktop chart panel. This block is min-width 1140px; a phone uses the capped dropdown above. */
         position: absolute; right: 0; top: calc(100% + 10px); width: 340px; z-index: 100;
         background: #141414; border: 1px solid #222; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.6);
     }
@@ -788,6 +792,7 @@ ul { list-style-type: none; padding-left: 0; }
 .home-block__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .home-block__head h2 { margin: 0; }
 .home-block__head + p { margin-top: 10px; }
+/* layout-ok: nowrap. Short links (All prices, What is included, Every post). The heading wraps beside them and both stay inside 320px. */
 .home-block__head a { white-space: nowrap; padding: 10px 0; }
 .home-prices { display: grid; gap: 10px; margin: 12px 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .home-prices a {
