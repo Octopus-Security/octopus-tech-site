@@ -2,6 +2,102 @@
 
 The public site. Static HTML in `public/`, served by nginx.
 
+## Using it
+
+### Open the menu
+
+1. Press **Menu**.
+2. You should now see **Home**, **Services**, **Learn**, **Blog**, **Projects**, **Writing**, **About**, **Contact**, and **Apps**.
+
+### Open the blog
+
+1. Press **Menu**.
+2. Press **Blog**.
+3. You should now see the heading **Octopus Homelab**.
+
+### Open your apps
+
+1. Press **Menu**.
+2. Press **Apps**.
+3. If you are signed in, you should now see **Account** and **Sign out**. If you are not, you should now see **Username** and **Sign in**.
+
+### Read the learn page
+
+1. Press **Menu**.
+2. Press **Learn**.
+3. You should now see the heading **Octopus Education** and the heading **Where it lives**.
+
+### Read the project list
+
+1. Press **Menu**.
+2. Press **Projects**.
+3. You should now see the heading **Things I've built**.
+
+### Read a piece of writing
+
+1. Press **Menu**.
+2. Press **Writing**.
+3. You should now see the heading **Writing**.
+4. Press **Read it** on the piece you want.
+5. You should now see that piece.
+
+### Read the about page
+
+1. Press **Menu**.
+2. Press **About**.
+3. You should now see the heading **About**.
+
+### Look up a stock or a coin
+
+1. Press **Menu**.
+2. Press the line that starts with **Prices:**.
+3. Type a symbol in **Stock or coin symbol**.
+4. Open **Type** and choose **Crypto** or **Stock**.
+5. Press **Show**.
+6. You should now see a chart for that symbol.
+
+### Read the security checkup plans
+
+1. Press **Menu**.
+2. Press **Services**.
+3. You should now see the heading **Services**.
+4. Find **Small business security checkup**.
+5. You should now see **Quick Check**, **Standard Checkup**, and **Quarterly Watch**.
+
+### Ask for a security checkup
+
+1. Press **Menu**.
+2. Press **Services**.
+3. Move down to the heading **Book**.
+4. Type your name in **Your name**.
+5. Type an email in **Email**, or a phone number in **Phone**.
+6. Open **Best way to reply** and choose **Email**, **Text message**, or **Phone call**.
+7. Open **Service**.
+8. Under **Security checkup**, choose **Quick Check**, **Standard Checkup**, **Quarterly Watch**, or **Larger office checkup**.
+9. Type what you want checked in **What is wrong, and when did it start?**.
+10. Press **Send request**.
+11. You should now see the button say **Sending...**, then **Thank you, your request is in. I will reply within one business day. Nothing has been charged.**
+12. If it does not go through, you should see a message on the form, and the button returns to **Send request**.
+
+### Read the footer pages
+
+1. At the bottom of the page, press **Pricing**.
+2. You should now see the heading **Access and pricing**.
+3. Press **Terms**.
+4. You should now see the heading **Terms of Service**.
+5. Press **Privacy**.
+6. You should now see the heading **Privacy Policy**.
+7. Press **Refunds**.
+8. You should now see the heading **Refund Policy**.
+
+### Find where to report a security problem
+
+1. Press **Menu**.
+2. Press **Contact**.
+3. You should now see the heading **Contact**.
+4. Find the heading **Report a security problem**.
+5. You should now see that heading and the note under it.
+
 ## The projects page
 
 `public/projects.html` is **half generated**. The prose is written by hand; the
