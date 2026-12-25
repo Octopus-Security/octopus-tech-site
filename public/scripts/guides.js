@@ -22,7 +22,11 @@
         if (!byDevice[g.device]) { byDevice[g.device] = []; order.push(g.device); }
         byDevice[g.device].push(g);
       });
-      if (!order.length) return;
+      if (!order.length) {   // nothing published: do not send people to an empty page
+        var section = document.getElementById('guides');
+        if (section) section.hidden = true;
+        return;
+      }
       order.forEach(function (device) {
         var card = el('div', 'learn-app');
         card.appendChild(el('h3', '', device));
