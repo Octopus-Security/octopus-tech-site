@@ -94,13 +94,13 @@
   "knowsAbout": [
     "Computer repair",
     "Virus and malware removal",
-    "Laptop screen replacement",
+    "Phone screen replacement",
     "SSD upgrade",
     "Small business IT security"
   ]
 }
         </script>
-        <link rel="stylesheet" href="styles/main.css?v=bae4f42d">
+        <link rel="stylesheet" href="styles/main.css?v=e80d41cf">
         <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     </head>
 
@@ -194,11 +194,10 @@
                     <div class="learn-app">
                         <h3>Hardware (labor)</h3>
                         <ul>
+                            <li><a data-about="Phone screen. My phone is a " href="#book">Phone screen: <span data-ask>ask</span></a></li>
+                            <li><a data-about="Phone back glass. My phone is a " href="#book">Phone back glass: <span data-ask>ask</span></a></li>
                             <li><a data-book="ssd-upgrade" href="services.html?service=ssd-upgrade#book">SSD upgrade with data migration: <span data-price="ssd-upgrade">$149</span></a></li>
                             <li><a data-book="ram-upgrade" href="services.html?service=ram-upgrade#book">Memory upgrade: <span data-price="ram-upgrade">$45</span></a></li>
-                            <li><a data-book="laptop-screen" href="services.html?service=laptop-screen#book">Laptop screen: <span data-price="laptop-screen">$149</span></a></li>
-                            <li><a data-book="laptop-battery" href="services.html?service=laptop-battery#book">Laptop battery: <span data-price="laptop-battery">$59</span></a></li>
-                            <li><a data-book="laptop-keyboard" href="services.html?service=laptop-keyboard#book">Laptop keyboard: <span data-price="laptop-keyboard">$79</span></a></li>
                             <li><a data-book="pc-build" href="services.html?service=pc-build#book">Custom PC build: <span data-price="pc-build">$199</span></a></li>
                         </ul>
                     </div>
@@ -213,7 +212,20 @@
                         </ul>
                     </div>
                 </div>
+                <p>Something else broken? <a href="#book">Ask first.</a> I take other hardware repairs case by case and will tell you straight if it is not one for me.</p>
                 <p>Small business support plans: <span data-price="support-plan">from $49</span> per device per month. Same-day work adds <span data-price="rush">50%</span>. Students and seniors get <span data-price="discount-students-seniors">10%</span> off labor.</p>
+            </section>
+
+            <section class="contact-section" id="how">
+                <h2>How a repair goes</h2>
+                <ol>
+                    <li><strong>You tell me what is wrong.</strong> Use the form below. The exact make and model helps most.</li>
+                    <li><strong>We can look at it together.</strong> A video call of 5 to 10 minutes is free. If it needs longer, that is paid time, and only if you agree to the price first.</li>
+                    <li><strong>You get my best guess.</strong> The likely cause, the steps and a price range. It is a guess from what you told me, not a promise.</li>
+                    <li><strong>I say yes before anything is sent.</strong> Please do not ship a device until I have agreed to that device. I will give you the address then.</li>
+                    <li><strong>I look at it in person.</strong> Only then can I tell you for certain if I can fix it, and what it costs.</li>
+                </ol>
+                <p>If I agreed to the shipment, what you told me was correct and I still cannot help, I pay to send it back.</p>
             </section>
 
             <section class="contact-section" id="guides">
@@ -225,7 +237,7 @@
 
             <section class="contact-section" id="area">
                 <h2>Service area and travel</h2>
-                <p>There is no drop-off right now. Send a request first and I will reply with what I can do. For on-site visits and the security checkup, a flat travel fee covers the trip:</p>
+                <p>There is no drop-off right now. <a href="#book">Send a request</a> first and I will reply with what I can do. For on-site visits and the security checkup, a flat travel fee covers the trip:</p>
                 <ul>
                     <li><strong>Within 30 minutes</strong> of South Windsor or Cromwell: <span data-price="travel-30">$25</span>. That includes Hartford, Manchester, Glastonbury, Middletown, Rocky Hill, Wethersfield, Windsor, Vernon, Enfield, Tolland, Berlin and Meriden.</li>
                     <li><strong>30 minutes to an hour</strong>: <span data-price="travel-60">$50</span>. That reaches New Haven, Waterbury, New London, Old Saybrook, Willimantic and Torrington.</li>
@@ -258,9 +270,6 @@
                             <optgroup label="Hardware">
                                 <option value="ssd-upgrade">SSD upgrade</option>
                                 <option value="ram-upgrade">Memory upgrade</option>
-                                <option value="laptop-screen">Laptop screen</option>
-                                <option value="laptop-battery">Laptop battery</option>
-                                <option value="laptop-keyboard">Laptop keyboard</option>
                                 <option value="pc-build">Custom PC build</option>
                             </optgroup>
                             <optgroup label="Set-up and other">
@@ -329,7 +338,7 @@
         <audio id="ratSound" src="resources/lizard-button.mp3" preload="auto"></audio>
 
         <script src="scripts/prices.js?v=e807f155" defer></script>
-        <script src="scripts/book.js?v=cdc58466" defer></script>
+        <script src="scripts/book.js?v=0a5331ed" defer></script>
         <script src="scripts/guides.js?v=d5468ea1" defer></script>
         <script src="scripts/ticker.js?v=ff0ea37a" defer></script>
         <script src="scripts/main.js?v=48199bdd"></script>

@@ -33,6 +33,19 @@
     });
   });
 
+  // A job with no list price: the message starts with what it is about, unless something is written.
+  document.querySelectorAll('a[data-about]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (form.hidden || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      pick('');
+      var box = form.elements.message;
+      if (!box.value.trim() || box.value === box.getAttribute('data-started')) box.value = a.getAttribute('data-about');
+      box.setAttribute('data-started', box.value);
+      document.getElementById('book').scrollIntoView();
+    });
+  });
+
   if (!window.fetch || !window.URLSearchParams) return;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
