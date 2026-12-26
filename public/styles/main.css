@@ -579,6 +579,11 @@ ul { list-style-type: none; padding-left: 0; }
 .learn-app h3 { margin-top: 0; }
 .learn-app ul { padding-left: 1.2em; margin: 0; color: #aaa; line-height: 1.6; }
 .learn-app li { max-width: none; }
+/* a price that books: the whole row is easy to hit with a thumb */
+.learn-app li:has(a:is([data-book], [data-about])) { padding: 8px 0; }
+.learn-app li a:is([data-book], [data-about]) { padding: 8px 0; color: #d4d4d4; text-decoration: underline; text-decoration-color: #2a5c3a; text-underline-offset: 4px; }
+.learn-app li a:is([data-book], [data-about]) span { color: #2ecc71; font-weight: 600; }
+.learn-app li a:is([data-book], [data-about]):hover { color: #2ecc71; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 20px 0; }
 .plan {
     background: #141414;

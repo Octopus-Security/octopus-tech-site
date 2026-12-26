@@ -16,6 +16,36 @@
   }
   if (/[?&]sent=1(&|$)/.test(location.search)) done();
 
+  // A price on this site is a link here with ?service=key: that service is then already chosen.
+  // One that is no longer offered leaves the list on "Not sure".
+  function pick(key) {
+    var list = form.elements.service;
+    for (var i = 0; i < list.options.length; i++) if (list.options[i].value === key) list.selectedIndex = i;
+  }
+  var asked = /[?&]service=([a-z0-9-]+)/.exec(location.search);
+  if (asked) pick(asked[1]);
+  document.querySelectorAll('a[data-book]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (form.hidden || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      pick(a.getAttribute('data-book'));
+      document.getElementById('book').scrollIntoView();
+    });
+  });
+
+  // A job with no list price: the message starts with what it is about, unless something is written.
+  document.querySelectorAll('a[data-about]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (form.hidden || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      pick('');
+      var box = form.elements.message;
+      if (!box.value.trim() || box.value === box.getAttribute('data-started')) box.value = a.getAttribute('data-about');
+      box.setAttribute('data-started', box.value);
+      document.getElementById('book').scrollIntoView();
+    });
+  });
+
   if (!window.fetch || !window.URLSearchParams) return;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
