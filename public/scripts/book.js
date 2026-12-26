@@ -24,6 +24,13 @@
   }
   var asked = /[?&]service=([a-z0-9-]+)/.exec(location.search);
   if (asked) pick(asked[1]);
+  // ?about=text: a repair guide or "Find the fault" on the desk sends people here with their words started.
+  // It only ever becomes the text of the box, and they can change it before they send it.
+  var about = window.URLSearchParams && new URLSearchParams(location.search).get('about');
+  if (about && !form.hidden && !form.elements.message.value.trim()) {
+    form.elements.message.value = about.slice(0, 1500);
+    form.elements.message.setAttribute('data-started', form.elements.message.value);
+  }
   document.querySelectorAll('a[data-book]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (form.hidden || e.ctrlKey || e.metaKey || e.shiftKey) return;

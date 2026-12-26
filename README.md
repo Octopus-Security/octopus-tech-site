@@ -179,3 +179,5 @@ well past this, so what is left here is the ancestor, not a component.
 Nothing here is exposed: it hardcodes no credentials and reads everything from
 the environment, which is empty for it in any case. Delete it whenever the
 history is no longer wanted — git keeps it either way.
+
+Links to the booking form: `services.html?service=<key>#book` picks a service, `services.html?about=<text>#book` starts the message (Octopus IT's guides and fault finder use it).
