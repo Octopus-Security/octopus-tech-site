@@ -154,3 +154,7 @@ test('security.txt (RFC 9116) exists, is served as text/plain and is not expired
   assert.ok(Date.parse(exp[1]) > Date.now(), `security.txt expired ${exp[1]}`);
   assert.match(block('location = /.well-known/security.txt'), /default_type text\/plain/);
 });
+
+test('a page also answers without its .html, through the rule that keeps pages uncached', () => {
+  assert.match(conf, /if \(-f \$document_root\$uri\.html\) \{ rewrite \^ \$uri\.html last; \}/);
+});
