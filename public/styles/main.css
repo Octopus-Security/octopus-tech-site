@@ -304,6 +304,8 @@ img { max-width: 100%; height: auto; }
 }
 
 .repo-link {
+    display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; padding: 4px 16px;
+    border: 1px solid #2ecc71; border-radius: 8px; text-decoration: none;
     color: #2ecc71;
     font-weight: 600;
     margin-top: auto;
