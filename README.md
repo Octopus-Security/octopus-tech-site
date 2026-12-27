@@ -153,7 +153,7 @@ docker run --rm -p 8080:80 octopus-site     # then open http://localhost:8080
 - `tools/check-pages.mjs`: every page has exactly one lizard button (in the footer) and its audio element, and the same nav (`npm run check` runs this plus the stamp check).
 - `Dockerfile`, `nginx.conf`: nginx image, the derived `/api/build` stamp, cache rules (HTML never cached), redirects. `docker-compose.yml` builds it and passes no environment.
 - `test/serving.test.js`: the cache policy, stamps, build endpoint, redirects, nav and security.txt, run against the real files.
-- `backend/`, `schema.sql`, `public/scripts/money-tracker.js`, `public/styles/money-tracker.css`: not part of the site. The backend is described below; the two money-tracker files are linked from no page.
+- `backend/`, `schema.sql`: not part of the site. The backend is described below.
 
 ## Adding things
 
