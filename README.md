@@ -123,6 +123,26 @@ node tools/build-projects.mjs --check   # fail if the page is out of date
 Run it after a stretch of work and commit the result. It needs the sibling
 repos checked out, so it runs locally rather than in the image build.
 
+## Run it
+
+There is nothing to install: `package.json` has no dependencies, and the scripts use Node alone.
+
+```sh
+npm test            # node --test test/*.test.js
+npm run check       # every page's ?v= stamp is current, and every page has the lizard button and the same nav
+npm run stamp       # rewrite the ?v= stamps after a CSS or JS change
+npm run projects    # regenerate the cards on the projects page
+```
+
+To see it as nginx serves it, with the same cache headers:
+
+```sh
+docker build -t octopus-site .
+docker run --rm -p 8080:80 octopus-site     # then open http://localhost:8080
+```
+
+`docker-compose.yml` is for the server: it joins the external `web_proxy` network, which a laptop won't have.
+
 ## Map
 
 - `public/`: the whole site, copied into the image as-is. Top-level pages (`index`, `about`, `projects`, `writing`, `learn`, `contact`, `privacy`, `terms`, `refunds`), `writing/` (one HTML file per essay), `scripts/main.js` (nav and lizard button), `scripts/prices.js` and `scripts/book.js` (services prices and booking form, from the IT desk), `scripts/guides.js` (services.html#guides: the IT desk's public repair guides from `it.octopustechnology.net/api/public/guides`; the section keeps a plain link when the feed is down), `styles/main.css`, `images/`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.well-known/security.txt`.
@@ -133,7 +153,7 @@ repos checked out, so it runs locally rather than in the image build.
 - `tools/check-pages.mjs`: every page has exactly one lizard button (in the footer) and its audio element, and the same nav (`npm run check` runs this plus the stamp check).
 - `Dockerfile`, `nginx.conf`: nginx image, the derived `/api/build` stamp, cache rules (HTML never cached), redirects. `docker-compose.yml` builds it and passes no environment.
 - `test/serving.test.js`: the cache policy, stamps, build endpoint, redirects, nav and security.txt, run against the real files.
-- `backend/`, `schema.sql`, `public/scripts/money-tracker.js`, `public/styles/money-tracker.css`: not part of the site. The backend is described below; the two money-tracker files are linked from no page.
+- `backend/`, `schema.sql`: not part of the site. The backend is described below.
 
 ## Adding things
 
