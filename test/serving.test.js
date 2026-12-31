@@ -158,3 +158,10 @@ test('security.txt (RFC 9116) exists, is served as text/plain and is not expired
 test('a page also answers without its .html, through the rule that keeps pages uncached', () => {
   assert.match(conf, /if \(-f \$document_root\$uri\.html\) \{ rewrite \^ \$uri\.html last; \}/);
 });
+
+test('Matrix finds its server: valid JSON, port 443, and web apps may read the client file', () => {
+  const said = name => { const at = conf.indexOf(`location = /.well-known/matrix/${name} {`); assert.ok(at > 0, name); const part = conf.slice(at, conf.indexOf("';", at) + 2); return { part, json: JSON.parse(/return 200 '(.*)';/.exec(part)[1]) }; };
+  assert.deepEqual(said('server').json, { 'm.server': 'matrix.octopustechnology.net:443' });
+  assert.deepEqual(said('client').json, { 'm.homeserver': { base_url: 'https://matrix.octopustechnology.net' } });
+  assert.match(said('client').part, /Access-Control-Allow-Origin "\*"/);
+});
